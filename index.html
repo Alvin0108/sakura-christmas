@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星诞 · A Christmas Universe</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#03040c;color:#f6ecdf;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{overflow:hidden}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #efc78d;outline-offset:5px}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#03040cbb,transparent 48%),linear-gradient(0deg,#03040ce8,transparent 23%,transparent 85%,#03040c99)}header{position:fixed;top:30px;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:4px}.brand b{color:#eec791;font-size:24px;margin-right:12px}.tag{color:#999bad;font:10px monospace;letter-spacing:3px}.sound{border:1px solid #ffffff26;border-radius:50%;background:#ffffff05;width:42px;height:42px}.hero{position:fixed;left:6%;top:27%;pointer-events:none;max-width:330px}.eyebrow{font:10px monospace;color:#d7b080;letter-spacing:4px}.line{width:35px;height:1px;background:#c39b65;margin:24px 0}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(44px,6vw,84px);font-weight:400;line-height:1.2;letter-spacing:8px;margin:0 0 22px}h1 em{font-size:.8em;color:#edca96;font-style:normal}.hero p{font-size:12px;line-height:2.2;color:#9fa0b1;letter-spacing:2px}.serial{font:10px monospace;letter-spacing:2px;color:#6e7084;margin-top:30px}.right{position:fixed;right:4%;top:43%;writing-mode:vertical-rl;font:10px monospace;letter-spacing:5px;color:#85879c}.bottom{position:fixed;bottom:28px;left:4%;right:4%;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end}.count-label{font-size:9px;letter-spacing:3px;color:#9a93a0;margin-bottom:10px}.count{font:20px Georgia,serif;letter-spacing:3px;color:#dac5a7}.controls{text-align:center}.morph{position:relative;min-width:235px;padding:16px 26px;border:1px solid #dcb67966;background:linear-gradient(110deg,#6a4c2b33,#15132699);border-radius:40px;box-shadow:0 0 35px #d5a45210;backdrop-filter:blur(15px);font-size:13px;letter-spacing:3px}.morph:hover{border-color:#edcc9a;box-shadow:0 0 40px #d5a45230}.hint{font-size:10px;letter-spacing:2px;color:#8e8b9c;margin-top:15px}.tools{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.tools button{background:#11101c99;border:1px solid #ffffff20;border-radius:20px;padding:8px 13px;font-size:11px;backdrop-filter:blur(10px)}.tools button[aria-pressed=true]{color:#edc68b;border-color:#edc68b80}.panel{position:fixed;right:4%;top:90px;width:280px;border:1px solid #d8b88d35;border-radius:18px;padding:22px;background:#0d0c1ded;backdrop-filter:blur(20px)}.panel h2{font:22px Georgia,serif;font-weight:400;margin:0 0 15px}.panel label{font-size:12px;color:#b9adbd;display:block;margin-bottom:10px}.panel input{width:100%;background:#ffffff08;border:1px solid #ffffff20;border-radius:8px;padding:10px;color:white}.panel button{margin-top:12px;background:#daba87;color:#17101b;border:0;border-radius:8px;padding:9px 15px}.panel p{font-size:12px;line-height:1.9;color:#cfc1d3}.notice{position:fixed;left:50%;top:100px;transform:translateX(-50%);font-size:12px;max-width:80%;color:#dfc8a3;text-align:center}.orbit{position:fixed;left:6%;bottom:145px;font:9px monospace;letter-spacing:3px;color:#66687d}.dot{display:inline-block;width:5px;height:5px;background:#d6b684;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #e5b879}
+@media(max-width:800px){header{top:20px}.tag,.right,.orbit{display:none}.hero{top:105px;left:7%;max-width:240px}h1{font-size:38px;letter-spacing:5px;margin-bottom:10px}.hero p{font-size:10px;margin:0}.line{margin:12px 0}.serial{display:none}.eyebrow{font-size:8px}.bottom{bottom:22px;grid-template-columns:1fr 1fr;gap:18px}.controls{grid-column:1 / -1;grid-row:1}.count{font-size:16px}.count-label{font-size:8px;letter-spacing:1px}.tools{gap:5px}.tools button{font-size:10px;padding:7px 10px}.hint{font-size:9px}.panel{top:80px;z-index:5}.notice{top:75px;width:90%}}@media(max-height:600px){.hero{top:80px}.hero p,.serial,.orbit{display:none}.bottom{bottom:12px}h1{font-size:35px}}
+.celebration{position:fixed;top:35%;left:50%;width:min(90%,700px);transform:translate(-50%,20px);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.5s,transform 1.5s;text-shadow:0 0 45px #d5ab7e80}.celebration.show{opacity:1;transform:translate(-50%,0)}.celebration h2{font:clamp(36px,7vw,80px) Georgia,serif;letter-spacing:8px;margin:15px 0;color:#ffe4ba}.celebration p{color:#e3cceb;letter-spacing:3px;line-height:2;overflow-wrap:anywhere}.ceremony-active .hero{opacity:0}.hero{transition:opacity 1s}.preview{display:block;margin:10px auto 0;border:0;background:none;color:#d8bf98;font-size:11px;letter-spacing:2px}.preview:disabled{opacity:.5;cursor:default}@media(prefers-reduced-motion:reduce){.celebration,.hero{transition:none}}
+#meteors{pointer-events:none;z-index:1}header,.hero,.right,.bottom,.orbit,.notice{z-index:2}.panel{z-index:4}.celebration{z-index:3}.meteor-tip{font-size:10px;color:#b9a8cc;letter-spacing:1px;margin-top:8px}button:disabled{cursor:default;opacity:.5}
+html,body{background:#100713;color:#ffedf5}.shade{background:radial-gradient(ellipse at 75% 35%,#c64c8d0d,transparent 65%),linear-gradient(90deg,#170a1dbb,transparent 48%),linear-gradient(0deg,#170a1de8,transparent 23%,transparent 85%,#170a1d99)}.brand b,.eyebrow,h1 em,.count,.preview{color:#f7b9d7}.line{background:#e79bbf}.morph{border-color:#eea4c266;background:linear-gradient(110deg,#bf659033,#22132999);box-shadow:0 0 35px #f2a1c615}.morph:hover{border-color:#ffd2e6;box-shadow:0 0 40px #e7a0c830}.panel{background:#211021ed;border-color:#e8a7c63d}.panel button{background:#f0b6d2;color:#351428}.celebration h2{color:#ffe0ef}.dot{background:#f1b3d3;box-shadow:0 0 12px #f1b3d3}.hero p,.hint{color:#baa2b9}.tools button{background:#261329aa}.tools button[aria-pressed=true]{color:#ffc9e3;border-color:#eda5cb80}
+</style></head><body>
+<canvas id="universe" tabindex="0" role="img" aria-label="可旋转的粒子圣诞树，点击下方按钮变成银河。方向键旋转，加减键缩放。"></canvas><div class="shade"></div>
+<canvas id="meteors" aria-hidden="true"></canvas>
+<header><div class="brand"><b>❀</b>樱诞 / SAKURA NOËL</div><div class="tag">CHERRY BLOSSOMS. CHRISTMAS WISHES. AN INFINITE UNIVERSE.</div><button class="sound" id="pause" aria-label="暂停动画" aria-pressed="false">Ⅱ</button></header>
+<section class="hero"><div class="eyebrow" id="chapter">CHAPTER 01 / THE CELESTIAL TREE</div><div class="line"></div><h1 id="title">把圣诞，<br><em>交给宇宙。</em></h1><p id="description">每一束星光，都是一个未说出口的愿望。<br>让它们汇聚成树，再绽放为整片银河。</p><div class="serial">EST. NORTH POLE · 90° N<br><br>DECEMBER / INFINITY</div></section>
+<div class="right">STARDUST · WISHES · ENDLESS POSSIBILITIES</div><div class="orbit"><span class="dot"></span><span id="particle-label">18,000</span> STARS IN YOUR ORBIT</div>
+<div class="notice" id="notice" role="status"></div>
+<section class="celebration" id="celebration" role="status" aria-live="polite" aria-hidden="true"><div class="eyebrow">THE UNIVERSE IS CELEBRATING YOU</div><h2>圣诞快乐</h2><p id="celebration-name"></p><p>愿你所期待的美好，都像星光一样奔你而来。</p></section>
+<div class="bottom"><div><div class="count-label" id="count-label">距离圣诞 · CHRISTMAS IN</div><div class="count" id="count" role="timer"></div></div><div class="controls"><button class="morph" id="morph" aria-pressed="false">✦ 让圣诞树化作银河</button><div class="hint">拖动旋转 · 滚轮缩放 · 双击变换</div></div><div class="tools"><button id="palette">配色 · 香槟金</button><button id="reset">重置视角</button><button id="wish-toggle" aria-expanded="false" aria-controls="wish-panel">许个愿 ↗</button></div></div>
+<section class="panel" id="wish-panel" hidden><h2>寄给宇宙的愿望</h2><form id="wish-form"><label for="name">留下你的名字，收下一份星光祝福。</label><input id="name" maxlength="40" placeholder="你的名字" autocomplete="given-name"><button id="wish-submit">接收星光 ✧</button></form><p id="wish" role="status">你所期待的美好，正在穿越星海而来。</p></section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('universe');
+document.title='樱诞 · Sakura Christmas Universe';
+$('title').innerHTML='樱花落下，<br><em>星河为你。</em>';
+$('description').innerHTML='把圣诞愿望，藏进一瓣粉色温柔。<br>让樱花与星光，陪你走过这个冬天。';
+$('palette').textContent='配色 · 樱花粉';
+const preview=document.createElement('button');preview.id='preview';preview.className='preview';preview.textContent='✧ 立即预览圣诞仪式';document.querySelector('.controls').append(preview);
+const meteorButton=document.createElement('button');meteorButton.id='meteor-shower';meteorButton.textContent='☄ 召唤流星雨';document.querySelector('.tools').append(meteorButton);
+const meteorToggle=document.createElement('button');meteorToggle.id='meteor-toggle';meteorToggle.textContent='流星 · 开';meteorToggle.setAttribute('aria-pressed','true');document.querySelector('.tools').append(meteorToggle);
+document.querySelector('.hint').textContent='点击绽放星光 · 拖动旋转 · 滚轮缩放 · 双击变换';
+const meteorTip=document.createElement('div');meteorTip.className='meteor-tip';meteorTip.id='meteor-tip';meteorTip.setAttribute('role','status');document.querySelector('.controls').append(meteorTip);
+const petalToggle=document.createElement('button');petalToggle.id='petal-toggle';petalToggle.textContent='樱花 · 开';petalToggle.setAttribute('aria-pressed','true');document.querySelector('.tools').append(petalToggle);
+let launchShower=()=>{};
+startMeteors();
+let beginCeremony=null,automaticYear=null;
+function startMeteors(){
+ const overlay=$('meteors'),ctx=overlay.getContext('2d');
+ if(!ctx){meteorButton.disabled=true;meteorToggle.disabled=true;return;}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let enabled=!reduced,meteors=[],sparks=[],remaining=0,next=2,last=performance.now(),clock=0,showerGap=0,pointer=null,clickTimer=null;
+ const colors=['#ffe1f0','#ff9dca','#e8bcff'];
+ let petalsOn=!reduced;
+ const petals=Array.from({length:innerWidth<800?22:40},()=>({x:Math.random(),y:Math.random(),size:3+Math.random()*5,phase:Math.random()*Math.PI*2,speed:.018+Math.random()*.025}));
+ function updatePetals(){petalToggle.textContent=petalsOn?'樱花 · 开':'樱花 · 关';petalToggle.setAttribute('aria-pressed',String(petalsOn));}updatePetals();petalToggle.onclick=()=>{petalsOn=!petalsOn;updatePetals();};
+ function resize(){const dpr=Math.min(devicePixelRatio||1,2);overlay.width=Math.round(innerWidth*dpr);overlay.height=Math.round(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ addEventListener('resize',resize);resize();
+ function updateToggle(){meteorToggle.textContent=enabled?'流星 · 开':'流星 · 关';meteorToggle.setAttribute('aria-pressed',String(enabled));}updateToggle();
+ meteorToggle.onclick=()=>{enabled=!enabled;if(!enabled){meteors=[];remaining=0;}updateToggle();};
+ function spawn(){if(meteors.length>=32)return;const speed=innerWidth<800?420:680;meteors.push({x:Math.random()*innerWidth*1.3,y:-30-Math.random()*innerHeight*.2,vx:-speed*.8,vy:speed*.55,age:0,life:1.4+Math.random(),length:80+Math.random()*140,color:colors[Math.floor(Math.random()*colors.length)]});}
+ function burst(x,y){if(sparks.length>400)return;for(let i=0;i<36;i++){const a=Math.random()*Math.PI*2,speed=25+Math.random()*110;sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,age:0,life:.7+Math.random()*.7,color:colors[i%3]});}}
+ launchShower=()=>{if(reduced){$('meteor-tip').textContent='✧ 星愿已点亮，愿美好奔你而来。';return;}enabled=true;updateToggle();remaining=Math.min(remaining+24,48);$('meteor-tip').textContent='流星雨来了，悄悄许个愿吧。';};
+ meteorButton.onclick=()=>{if($('pause').getAttribute('aria-pressed')==='true')$('pause').click();launchShower();};
+ canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};});
+ canvas.addEventListener('pointermove',e=>{if(pointer&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>8)pointer.moved=true;});
+ canvas.addEventListener('pointercancel',()=>pointer=null);
+ canvas.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const tap=!pointer.moved;pointer=null;if(!tap)return;if(clickTimer){clearTimeout(clickTimer);clickTimer=null;return;}clickTimer=setTimeout(()=>{clickTimer=null;if(reduced){$('meteor-tip').textContent='✧ 又一颗星，为你的愿望亮起。';return;}burst(e.clientX,e.clientY);$('meteor-tip').textContent='✧ 又一颗星，为你的愿望亮起。';},240);});
+ canvas.addEventListener('dblclick',()=>{clearTimeout(clickTimer);clickTimer=null;});
+ function draw(now){const dt=Math.min((now-last)/1000,.05);last=now;const paused=$('pause').getAttribute('aria-pressed')==='true'||document.hidden;
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(!paused){clock+=dt;if(enabled&&!reduced){next-=dt;if(next<=0){spawn();next=2+Math.random()*4;}showerGap-=dt;if(remaining>0&&showerGap<=0){spawn();remaining--;showerGap=.12+Math.random()*.12;}}}
+ ctx.globalCompositeOperation='lighter';
+ meteors=meteors.filter(m=>m.age<m.life&&m.x>-260&&m.y<innerHeight+260);
+ for(const m of meteors){if(!paused){m.age+=dt;m.x+=m.vx*dt;m.y+=m.vy*dt;}const a=Math.min(m.age*5,1)*Math.max(0,1-m.age/m.life),length=m.length,tx=m.x+length*.82,ty=m.y-length*.57;const gradient=ctx.createLinearGradient(m.x,m.y,tx,ty);gradient.addColorStop(0,m.color);gradient.addColorStop(1,'transparent');ctx.globalAlpha=a;ctx.strokeStyle=gradient;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();ctx.fillStyle='#fff4df';ctx.shadowBlur=14;ctx.shadowColor=m.color;ctx.beginPath();ctx.arc(m.x,m.y,2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+ sparks=sparks.filter(s=>s.age<s.life);for(const s of sparks){if(!paused){s.age+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=15*dt;}ctx.globalAlpha=Math.max(0,1-s.age/s.life);ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(s.x,s.y,1.5,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ if(petalsOn){for(const p of petals){if(!paused&&!reduced){p.y+=p.speed*dt;p.x+=Math.sin(clock*.3+p.phase)*.012*dt;if(p.y>1.04){p.y=-.04;p.x=Math.random();}}ctx.save();ctx.translate(p.x*innerWidth+Math.sin(clock*.7+p.phase)*22,p.y*innerHeight);ctx.rotate(clock*.35+p.phase);ctx.scale(.55+.45*Math.abs(Math.sin(clock*.6+p.phase)),1);ctx.globalAlpha=.35+.25*Math.sin(p.phase)**2;ctx.fillStyle='#ffbbda';ctx.beginPath();ctx.moveTo(0,-p.size);ctx.bezierCurveTo(p.size,-p.size,p.size,p.size,0,p.size*.8);ctx.bezierCurveTo(-p.size,p.size,-p.size,-p.size,0,-p.size);ctx.fill();ctx.restore();}}requestAnimationFrame(draw);
+ }requestAnimationFrame(draw);
+}
+function ceremonyPhase(seconds){const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};return {burst:smooth((seconds-1.2)/2)*(1-smooth((seconds-4.2)/3.5)),blend:smooth((seconds-4.2)/4),greeting:seconds>=7,done:seconds>=12};}
+const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+if(!gl){$('notice').textContent='此设备未启用 WebGL，请开启浏览器硬件加速后刷新。';$('morph').disabled=true;preview.disabled=true;}
+else{start();}
+function start(){
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=reduced,galaxy=false,blend=0,yaw=0,pitch=0,zoom=1,time=0,last=performance.now(),palette=2,drag=null,frame=0;
+let ceremony=null,burst=0;
+function clearGreeting(){document.body.classList.remove('ceremony-active');$('celebration').classList.remove('show');$('celebration').setAttribute('aria-hidden','true');}
+function finishCeremony(){ceremony=null;burst=0;galaxy=true;blend=1;preview.disabled=false;preview.textContent='✧ 再看一次圣诞仪式';$('morph').disabled=false;$('morph').setAttribute('aria-pressed','true');$('morph').textContent='✧ 让银河凝聚成圣诞树';$('notice').textContent='';launchShower();}
+beginCeremony=()=>{if(ceremony)return;clearGreeting();const name=$('name').value.trim().slice(0,40);$('celebration-name').textContent=name?`${name}，这片银河为你闪耀。`:'今夜，这片银河为你闪耀。';$('wish-panel').hidden=true;$('wish-toggle').setAttribute('aria-expanded','false');document.body.classList.add('ceremony-active');galaxy=false;blend=0;burst=0;yaw=0;pitch=0;zoom=1;ceremony={elapsed:0};preview.disabled=true;$('morph').disabled=true;$('notice').textContent='星光正在为你汇聚…';if(reduced){$('celebration').classList.add('show');$('celebration').setAttribute('aria-hidden','false');finishCeremony();}};
+preview.onclick=()=>{if(paused&&!reduced){paused=false;pauseUI();}beginCeremony();};
+const mobile=innerWidth<800,N=mobile?10000:18000,B=1600,total=N+B;
+$('particle-label').textContent=N.toLocaleString();
+const vertex=`precision highp float;
+attribute vec3 aTree;attribute vec3 aGalaxy;attribute float aSeed;attribute float aKind;
+uniform float uBlend,uTime,uYaw,uPitch,uZoom,uAspect,uDpr,uPalette,uMobile,uBurst;
+varying vec3 vColor;varying float vAlpha;
+void main(){
+float m=uBlend;vec3 p=mix(aTree,aGalaxy,m);float kind=aKind;
+if(kind<1.5){float theta=aSeed*173.3;float vertical=sin(aSeed*319.7);vec3 direction=vec3(cos(theta)*sqrt(1.-vertical*vertical),vertical,sin(theta)*sqrt(1.-vertical*vertical));p=mix(p,direction*(2.2+aSeed*1.1),uBurst);}
+float angle=uYaw+uTime*mix(.10,.055,m);if(kind>1.5)angle=uYaw*.12+uTime*.008;
+float ca=cos(angle),sa=sin(angle);p.xz=mat2(ca,-sa,sa,ca)*p.xz;
+float tilt=uPitch+mix(-.04,.63,m);float ct=cos(tilt),st=sin(tilt);p.yz=mat2(ct,-st,st,ct)*p.yz;
+float depth=5.3-p.z;float scale=2.15*uZoom/depth;
+vec2 screen=vec2(p.x*scale/uAspect,p.y*scale);
+screen.x+=mix(.22,0.,uMobile);screen.y-=mix(0.,.08,uMobile);
+gl_Position=vec4(screen,0.,1.);float twinkle=.72+.28*sin(uTime*(1.+aSeed*2.)+aSeed*100.);
+float size=mix(2.2,4.8,step(.94,aSeed));if(kind>.5&&kind<1.5)size=6.;if(kind>1.5)size=1.8;
+gl_PointSize=clamp(size*uDpr*scale*twinkle,1.,24.);
+vec3 gold=mix(vec3(.57,.30,.10),vec3(1.,.88,.64),aSeed);
+vec3 blue=mix(vec3(.13,.32,.8),vec3(.73,.84,1.),aSeed);
+vec3 pink=mix(vec3(.72,.22,.48),vec3(1.,.82,.92),aSeed);
+vec3 base=uPalette<.5?gold:(uPalette<1.5?blue:pink);
+vec3 nebula=uPalette>1.5?mix(vec3(.48,.16,.48),vec3(1.,.72,.88),aSeed):mix(vec3(.28,.19,.8),vec3(.62,.78,1.),aSeed);
+vColor=mix(base,mix(nebula,base,.38),m);if(kind>.5&&kind<1.5)vColor=mix(vec3(1.,.88,.59),base,m);
+if(kind>1.5)vColor=mix(vec3(.25,.35,.65),vec3(.85,.89,1.),aSeed);
+vAlpha=(kind>1.5?.45:.8)*twinkle;
+}`;
+const fragment=`precision mediump float;varying vec3 vColor;varying float vAlpha;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=exp(-d*d*5.)*(1.-smoothstep(.65,1.,d));gl_FragColor=vec4(vColor,vAlpha*a);}`;
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Unable to link particle renderer');gl.useProgram(program);
+const trees=new Float32Array(total*3),galaxies=new Float32Array(total*3),seeds=new Float32Array(total),kinds=new Float32Array(total);
+for(let i=0;i<total;i++){
+let x,y,z,gx,gy,gz;const seed=Math.random();seeds[i]=seed;
+if(i>=N){const a=Math.random()*Math.PI*2,r=3+Math.random()*7;x=Math.cos(a)*r;y=(Math.random()-.5)*9;z=-3-Math.random()*5;gx=x;gy=y;gz=z;kinds[i]=2;}
+else{
+const t=Math.random(),a=Math.random()*Math.PI*2;
+if(i<N*.045){const a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),.6)*.17,starR=.55+.45*Math.cos(5*a);x=Math.sin(a)*r*starR;y=1.73+Math.cos(a)*r*starR;z=(Math.random()-.5)*.055;kinds[i]=1;}
+else if(i<N*.2){const a=t*Math.PI*2*5.3,r=(1-t)*1.07+.025;x=Math.cos(a)*r;y=-1.36+t*2.94;z=Math.sin(a)*r;kinds[i]=1;}
+else{const r=(1-t)*1.07*(.72+.28*Math.sqrt(Math.random()))*(.89+.11*Math.sin(t*65));x=Math.cos(a)*r;y=-1.36+t*2.94;z=Math.sin(a)*r;}
+const r=Math.pow(Math.random(),.68)*2.65,arm=i%5,theta=r*1.8+arm*Math.PI*2/5+(Math.random()-.5)*(.48+.45*(1-r/2.65));gx=Math.cos(theta)*r;gz=Math.sin(theta)*r;gy=(Math.random()-.5)*(.07+.24*(1-r/2.65));
+if(i<N*.12){const core=Math.pow(Math.random(),1.7)*.48,theta=Math.random()*Math.PI*2;gx=Math.cos(theta)*core;gz=Math.sin(theta)*core;gy=(Math.random()-.5)*.25;}
+}
+trees.set([x,y,z],i*3);galaxies.set([gx,gy,gz],i*3);
+}
+function attribute(name,array,size){const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);const location=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,size,gl.FLOAT,false,0,0);}
+attribute('aTree',trees,3);attribute('aGalaxy',galaxies,3);attribute('aSeed',seeds,1);attribute('aKind',kinds,1);
+const uniforms={};for(const name of ['Blend','Time','Yaw','Pitch','Zoom','Aspect','Dpr','Palette','Mobile','Burst'])uniforms[name]=gl.getUniformLocation(program,'u'+name);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.clearColor(.035,.012,.039,1);
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
+addEventListener('resize',resize);resize();
+function draw(now){const dt=Math.min((now-last)/1000,.05);last=now;if(!paused&&!document.hidden)time+=dt;
+if(ceremony){if(!paused&&!document.hidden)ceremony.elapsed+=dt;const phase=ceremonyPhase(ceremony.elapsed);burst=phase.burst;blend=phase.blend;if(phase.greeting){$('celebration').classList.add('show');$('celebration').setAttribute('aria-hidden','false');$('notice').textContent='';}if(phase.done)finishCeremony();}
+else{const target=galaxy?1:0;blend=reduced?target:blend+(target-blend)*(1-Math.exp(-dt*1.6));}
+gl.clear(gl.COLOR_BUFFER_BIT);const values={Blend:blend*blend*(3-2*blend),Burst:burst,Time:time,Yaw:yaw,Pitch:pitch,Zoom:zoom,Aspect:canvas.width/canvas.height,Dpr:Math.min(devicePixelRatio||1,2),Palette:palette,Mobile:innerWidth<800?1:0};for(const key in values)gl.uniform1f(uniforms[key],values[key]);gl.drawArrays(gl.POINTS,0,total);frame=requestAnimationFrame(draw);}
+frame=requestAnimationFrame(draw);
+function morph(){if(ceremony)return;clearGreeting();galaxy=!galaxy;$('morph').setAttribute('aria-pressed',String(galaxy));$('morph').textContent=galaxy?'✧ 让银河凝聚成圣诞树':'✦ 让圣诞树化作银河';$('chapter').textContent=galaxy?'CHAPTER 02 / AN INFINITE GALAXY':'CHAPTER 01 / THE CELESTIAL TREE';$('title').innerHTML=galaxy?'这一刻，<br><em>你拥有银河。</em>':'把圣诞，<br><em>交给宇宙。</em>';$('description').innerHTML=galaxy?'星光没有终点，浪漫也是。<br>愿你的每一个愿望，都有星辰回应。':'每一束星光，都是一个未说出口的愿望。<br>让它们汇聚成树，再绽放为整片银河。';}
+$('morph').onclick=morph;canvas.ondblclick=morph;
+function pauseUI(){$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-pressed',String(paused));$('pause').setAttribute('aria-label',paused?'播放动画':'暂停动画');}pauseUI();$('pause').onclick=()=>{paused=!paused;pauseUI();};
+$('palette').onclick=()=>{palette=(palette+1)%3;$('palette').textContent='配色 · '+['香槟金','冰川蓝','樱花粉'][palette];};
+$('reset').onclick=()=>{yaw=0;pitch=0;zoom=1;};
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.006;pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY};};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.8,zoom-e.deltaY*.001));},{passive:false});
+canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')yaw-=.12;if(e.key==='ArrowRight')yaw+=.12;if(e.key==='ArrowUp')pitch=Math.max(-1.1,pitch-.1);if(e.key==='ArrowDown')pitch=Math.min(1.1,pitch+.1);if(e.key==='+'||e.key==='=')zoom=Math.min(1.8,zoom+.1);if(e.key==='-')zoom=Math.max(.55,zoom-.1);if(e.key===' ')morph();};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);$('notice').textContent='星光渲染暂时中断，请刷新页面恢复。';});
+}
+function countdown(){const now=new Date(),christmas=now.getMonth()===11&&now.getDate()===25;let target=new Date(now.getFullYear(),11,25);if(now>target&&!christmas)target=new Date(now.getFullYear()+1,11,25);const s=christmas?0:Math.ceil((target-now)/1000);$('count').textContent=christmas?'MERRY CHRISTMAS ✧':`${Math.floor(s/86400)}d  ${String(Math.floor(s/3600)%24).padStart(2,'0')}h  ${String(Math.floor(s/60)%60).padStart(2,'0')}m  ${String(s%60).padStart(2,'0')}s`;if(christmas&&automaticYear!==now.getFullYear()&&beginCeremony&&!document.hidden){automaticYear=now.getFullYear();beginCeremony();}}
+countdown();setInterval(countdown,1000);
+$('wish-toggle').onclick=()=>{const panel=$('wish-panel');panel.hidden=!panel.hidden;$('wish-toggle').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)$('name').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wish-panel').hidden){$('wish-panel').hidden=true;$('wish-toggle').setAttribute('aria-expanded','false');$('wish-toggle').focus();}});
+$('wish-form').onsubmit=e=>{
+e.preventDefault();
+const name=$('name').value.trim().slice(0,40)||'星际旅人';
+const wishes=[
+'愿你的每个愿望，都有星辰回应。愿这个圣诞，温柔与奇迹如约而至。',
+'愿你跨过漫长的黑夜，遇见属于自己的璀璨银河。',
+'宇宙已经收到你的心愿，正在为你酝酿一场闪闪发光的相遇。',
+'愿你心里永远有一棵圣诞树，每一个平凡日子都亮着小小的光。',
+'把思念寄给星空，把祝福送给远方。愿你爱的人，此刻也被温暖环绕。'
+];
+$('wish').textContent=name+'，圣诞快乐！'+wishes[Math.floor(Math.random()*wishes.length)];
+$('wish-submit').textContent='再收一份星光 ✧';
+};
+</script></body></html>
