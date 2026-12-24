@@ -34,6 +34,8 @@ body[data-paused=true] .atmosphere:before,body[data-paused=true] .atmosphere:aft
 #wish-panel #wish-close{position:absolute;top:8px;right:8px;margin:0;width:36px;height:36px;padding:0;background:none;color:#ffedf5;font-size:22px}
 .celebration{top:30%;left:4%;width:min(34%,420px);text-align:left;transform:translateY(16px)}.celebration.show{transform:none}
 @media(max-width:800px){.celebration{top:125px;left:5%;width:90%;text-align:center}}
+#guard button{touch-action:none;cursor:grab}
+#celebration-name{display:none}
 </style></head><body>
 <canvas id="universe" tabindex="0" role="img" aria-label="可旋转的粒子圣诞树，点击下方按钮变成银河。方向键旋转，加减键缩放。"></canvas><div class="shade"></div>
 <canvas id="meteors" aria-hidden="true"></canvas>
@@ -54,7 +56,7 @@ body[data-paused=true] .atmosphere:before,body[data-paused=true] .atmosphere:aft
 <section class="hero"><div class="eyebrow" id="chapter">CHAPTER 01 / THE CELESTIAL TREE</div><div class="line"></div><h1 id="title">把圣诞，<br><em>交给宇宙。</em></h1><p id="description">每一束星光，都是一个未说出口的愿望。<br>让它们汇聚成树，再绽放为整片银河。</p><div class="serial">EST. NORTH POLE · 90° N<br><br>DECEMBER / INFINITY</div></section>
 <div class="right">STARDUST · WISHES · ENDLESS POSSIBILITIES</div><div class="orbit"><span class="dot"></span><span id="particle-label">18,000</span> STARS IN YOUR ORBIT</div>
 <div class="notice" id="notice" role="status"></div>
-<section class="celebration" id="celebration" role="status" aria-live="polite" aria-hidden="true"><div class="eyebrow">THE UNIVERSE IS CELEBRATING YOU</div><h2>圣诞快乐</h2><p id="celebration-name"></p><p>愿你所期待的美好，都像星光一样奔你而来。</p></section>
+<section class="celebration" id="celebration" role="status" aria-live="polite" aria-hidden="true"><div class="eyebrow">THE UNIVERSE IS CELEBRATING YOU</div><h2>圣诞快乐</h2><p id="celebration-name"></p></section>
 <div class="bottom"><div><div class="count-label" id="count-label">距离圣诞 · CHRISTMAS IN</div><div class="count" id="count" role="timer"></div></div><div class="controls"><button class="morph" id="morph" aria-pressed="false">✦ 让圣诞树化作银河</button><div class="hint">拖动旋转 · 滚轮缩放 · 双击变换</div></div><div class="tools"><button id="palette">配色 · 香槟金</button><button id="reset">重置视角</button><button id="wish-toggle" aria-expanded="false" aria-controls="wish-panel">许个愿 ↗</button></div></div>
 <section class="panel" id="wish-panel" hidden><h2>寄给宇宙的愿望</h2><form id="wish-form"><label for="name">留下你的名字，收下一份星光祝福。</label><input id="name" maxlength="40" placeholder="你的名字" autocomplete="given-name"><button id="wish-submit">接收星光 ✧</button></form><p id="wish" role="status">你所期待的美好，正在穿越星海而来。</p></section>
 <script>
@@ -121,6 +123,10 @@ function start(){
 const reduced=false;
 let paused=reduced,galaxy=false,blend=0,yaw=0,pitch=0,zoom=1,time=0,spin=0,last=performance.now(),palette=2,drag=null,frame=0;
 let ceremony=null,burst=0;
+let fling=0,lastYaw=0,holding=false;
+addEventListener('pointerdown',e=>{if(e.target===canvas||e.target.closest('#guard')){holding=true;fling=0;lastYaw=yaw;}});
+for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>holding=false);
+window.turnScene=(dx,dy)=>{yaw+=dx*.003;pitch=Math.max(-1.1,Math.min(1.1,pitch+dy*.004));};
 const bend={x:0,y:0,vx:0,vy:0};
 function setCopy(g){$('chapter').textContent=g?'CHAPTER 02 / AN INFINITE GALAXY':'CHAPTER 01 / THE CELESTIAL TREE';$('title').innerHTML=g?'这一刻，<br><em>你拥有银河。</em>':'樱花落下，<br><em>星河为你。</em>';$('description').innerHTML=g?'星光没有终点，浪漫也是。<br>愿你的每一个愿望，都有星辰回应。':'把圣诞愿望，藏进一瓣粉色温柔。<br>让樱花与星光，陪你走过这个冬天。';}
 function clearGreeting(){document.body.classList.remove('ceremony-active');$('celebration').classList.remove('show');$('celebration').setAttribute('aria-hidden','true');}
@@ -184,8 +190,8 @@ const t=Math.random(),a=Math.random()*Math.PI*2;
 if(i<N*.012){const edge=Math.floor(Math.random()*10),t=Math.random(),a=edge*Math.PI/5,b=(edge+1)*Math.PI/5,ra=edge%2===0?.20:.085,rb=edge%2===0?.085:.20;x=Math.sin(a)*ra*(1-t)+Math.sin(b)*rb*t;y=1.73+Math.cos(a)*ra*(1-t)+Math.cos(b)*rb*t;z=(Math.random()-.5)*.025;kinds[i]=1;}
 else if(i<N*.2){const a=t*Math.PI*2*5.3,r=(1-t)*1.07+.025;x=Math.cos(a)*r;y=-1.36+t*2.94;z=Math.sin(a)*r;kinds[i]=1;}
 else{const layer=Math.floor(t*8),within=t*8-layer,r=(1-layer/8)*1.1*(1-.36*within)*(.88+.12*Math.random());x=Math.cos(a)*r;y=-1.36+t*2.94;z=Math.sin(a)*r;}
-const r=.15+Math.pow(Math.random(),1.25)*2.45,arm=i%3,theta=r*1.9+arm*Math.PI*2/3+(Math.random()+Math.random()+Math.random()-1.5)*.6;gx=Math.cos(theta)*r;gz=Math.sin(theta)*r;gy=(Math.random()-.5)*.08;
-if(i<N*.14){const core=Math.pow(Math.random(),.8)*.55,theta=Math.random()*Math.PI*2;gx=Math.cos(theta)*core;gz=Math.sin(theta)*core;gy=(Math.random()-.5)*.12;}
+const r=.15+Math.pow(Math.random(),1.25)*2.45,arm=i%3,theta=r*1.9+arm*Math.PI*2/3+(Math.random()+Math.random()+Math.random()-1.5)*.6;gx=Math.cos(theta)*r;gz=Math.sin(theta)*r;gy=(Math.random()+Math.random()+Math.random()-1.5)*.22;
+if(i<N*.14){const core=Math.pow(Math.random(),.8)*.55,theta=Math.random()*Math.PI*2;gx=Math.cos(theta)*core;gz=Math.sin(theta)*core;gy=(Math.random()+Math.random()-1)*.22;}
 }
 trees.set([x,y,z],i*3);galaxies.set([gx,gy,gz],i*3);
 }
@@ -199,14 +205,16 @@ function draw(now){const dt=Math.min((now-last)/1000,.05);last=now;if(!paused&&!
 if(ceremony){if(!paused&&!document.hidden)ceremony.elapsed+=dt;const phase=ceremonyPhase(ceremony.elapsed);burst=phase.burst;const k=Math.min(1,ceremony.elapsed/1.8);blend=Math.max(phase.blend,ceremony.from*(1-k*k*(3-2*k)));if(phase.greeting){$('celebration').classList.add('show');$('celebration').setAttribute('aria-hidden','false');$('notice').textContent='';}if(phase.done)finishCeremony();}
 else{const target=galaxy?1:0;blend=reduced?target:blend+(target-blend)*(1-Math.exp(-dt*1.1));}
 const pull=window.treePull||{x:0,y:0};for(const k of ['x','y']){const v='v'+k;bend[v]+=((pull[k]-bend[k])*90-bend[v]*11)*dt;bend[k]+=bend[v]*dt;}
+if(blend<.5||ceremony)fling=0;else if(holding){const v=dt>0?(yaw-lastYaw)/dt:0;fling+=(Math.max(-.6,Math.min(.6,v))-fling)*.35;}else{yaw+=fling*dt;fling*=Math.exp(-dt*1.8);}lastYaw=yaw;
+if(blend>.5)pitch=Math.max(-.35,Math.min(.3,pitch));
 sceneMood=blend;galaxyView={yaw,pitch,zoom,time,spin};gl.clear(gl.COLOR_BUFFER_BIT);const values={Blend:blend*blend*(3-2*blend),Burst:burst*.06,Spin:spin,BendX:bend.x,BendY:bend.y,Time:time,Yaw:yaw,Pitch:pitch,Zoom:zoom,Aspect:canvas.width/canvas.height,Dpr:Math.min(devicePixelRatio||1,2),Palette:palette,Mobile:innerWidth<800?1:0,Festive:isFestive()?1:0};for(const key in values)gl.uniform1f(uniforms[key],values[key]);gl.drawArrays(gl.POINTS,0,total);frame=requestAnimationFrame(draw);}
 frame=requestAnimationFrame(draw);
 function morph(){if(ceremony)return;clearGreeting();galaxy=!galaxy;$('morph').setAttribute('aria-pressed',String(galaxy));$('morph').textContent=galaxy?'✧ 让银河凝聚成圣诞树':'✦ 让圣诞树化作银河';setCopy(galaxy);}
 $('morph').onclick=morph;canvas.ondblclick=morph;
 function pauseUI(){$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-pressed',String(paused));$('pause').setAttribute('aria-label',paused?'播放动画':'暂停动画');}pauseUI();$('pause').onclick=()=>{paused=!paused;pauseUI();};
 $('palette').onclick=()=>{palette=(palette+1)%3;$('palette').textContent='配色 · '+['香槟金','冰川蓝','樱花粉'][palette];};
-$('reset').onclick=()=>{yaw=0;pitch=0;zoom=1;};
-canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.006;pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY};};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+$('reset').onclick=()=>{fling=0;yaw=0;pitch=0;zoom=1;};
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*(blend>.5?.003:.006);pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY};};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.8,zoom-e.deltaY*.001));},{passive:false});
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')yaw-=.12;if(e.key==='ArrowRight')yaw+=.12;if(e.key==='ArrowUp')pitch=Math.max(-1.1,pitch-.1);if(e.key==='ArrowDown')pitch=Math.min(1.1,pitch+.1);if(e.key==='+'||e.key==='=')zoom=Math.min(1.8,zoom+.1);if(e.key==='-')zoom=Math.max(.55,zoom-.1);if(e.key===' ')morph();};
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);$('notice').textContent='星光渲染暂时中断，请刷新页面恢复。';});
@@ -284,7 +292,7 @@ function draw(now){const dt=Math.min((now-last)/1000,.05);last=now;
    g.globalAlpha=Math.max(0,Math.min(1,(b.life-b.age)*1.5));g.fillStyle=b.color;g.beginPath();g.arc(b.x,b.y,b.size,0,Math.PI*2);g.fill();}}
  if(bits.length)requestAnimationFrame(draw);else running=false;}
 function play(dir){
- if(document.body.classList.contains('ceremony-active'))return;
+ if(sceneMood>.5||document.body.classList.contains('ceremony-active'))return;
  const pause=document.getElementById('pause');if(pause.getAttribute('aria-pressed')==='true')pause.click();
  const [text,run]=effects[dir];run();
  label.textContent=text;label.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>label.style.opacity=0,1800);
@@ -300,6 +308,50 @@ tree.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start.id)return;
  if(Math.hypot(dx,dy)<60)return;
  play(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));});
 document.querySelector('.hint').textContent='拖动：↑烟花 ↓下雪 ←流星 →樱花换色 · 双击变换';
+})();
+</script>
+<script>
+// 按在照片上拖动，也能旋转银河
+(()=>{const box=document.getElementById('guard');let d=null,moved=false;
+box.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};moved=false;});
+addEventListener('pointermove',e=>{if(!d||!e.isPrimary)return;if(!moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<8)return;moved=true;window.turnScene&&turnScene(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;});
+addEventListener('pointerup',()=>d=null);addEventListener('pointercancel',()=>d=null);
+box.addEventListener('click',e=>{if(moved&&e.detail){e.stopPropagation();e.preventDefault();}moved=false;},true);
+box.addEventListener('dragstart',e=>e.preventDefault());})();
+</script>
+<style>
+#gifts{position:fixed;left:64%;top:76%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;gap:18px;z-index:3;transition:opacity .6s,visibility .6s}
+#gifts.hide{opacity:0;visibility:hidden}
+#gifts button{border:0;background:none;padding:4px;width:52px;transition:transform .2s}#gifts button:hover{transform:translateY(-4px)}
+#gifts svg{display:block;width:100%;overflow:visible}#gifts .lid{transition:transform .35s}#gifts .open .lid{transform:translate(-4px,-12px) rotate(-14deg)}
+#gift-say{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:max-content;max-width:min(250px,80vw);background:#fff0f6;color:#4a1d35;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.7;text-align:center}#gift-say:empty{display:none}
+@media(max-width:800px){#gifts{left:50%;top:73%;gap:10px}#gifts button{width:42px}}
+#gifts{gap:0}#gifts button{width:46px;margin:0 -3px;filter:drop-shadow(0 0 7px #ff9dcaaa)}#gifts button:nth-of-type(2){width:64px;position:relative;z-index:1}#gifts button:nth-of-type(3){width:38px}
+#gifts:before{content:'';position:absolute;left:-30px;right:-30px;bottom:-8px;height:26px;background:radial-gradient(ellipse,#ffb4d855,transparent 70%);pointer-events:none}
+@media(max-width:800px){#gifts{gap:0}#gifts button{width:38px}#gifts button:nth-of-type(2){width:52px}#gifts button:nth-of-type(3){width:32px}}
+#gifts{display:block;inset:0;transform:none;pointer-events:none}#gifts:before{display:none}
+#gifts button,#gifts button:nth-of-type(2){position:absolute;left:0;top:0;margin:0;pointer-events:auto;transition:none}
+#gift-say{position:fixed;left:64%;bottom:32%}@media(max-width:800px){#gift-say{left:50%;bottom:37%}}
+</style>
+<script>
+// 树下礼物：点开看小祝福
+(()=>{const box=document.createElement('div');box.id='gifts';const say=document.createElement('div');say.id='gift-say';say.setAttribute('role','status');
+const wishes=['愿你今晚有个好梦 ♡','新的一年，好运一直跟着你','愿你被这个世界温柔对待','想要的都在路上啦','愿你天天开心，不用理由','记得好好吃饭，照顾好自己','你值得所有亮晶晶的东西','圣诞快乐，很高兴有你'];
+let timer,last=-1;const open=b=>{box.querySelectorAll('button').forEach(o=>o.classList.toggle('open',o===b));
+let i;do{i=Math.floor(Math.random()*wishes.length);}while(i===last);last=i;say.textContent=wishes[i];clearTimeout(timer);timer=setTimeout(close,4000);};
+function close(){say.textContent='';box.querySelectorAll('button').forEach(o=>o.classList.remove('open'));}
+[['#f29ac2','#ffe6b8'],['#e9b7ff','#fff0f7'],['#ffd3a8','#ffd9ea']].forEach(([c,r],n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','打开第'+(n+1)+'个礼物');
+b.innerHTML=`<svg viewBox="0 0 50 50" aria-hidden="true"><rect x="6" y="21" width="38" height="27" rx="3" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="1.2"/><rect x="21" y="21" width="8" height="27" fill="${r}"/><g class="lid"><rect x="3" y="13" width="44" height="10" rx="3" fill="${c}" fill-opacity=".45" stroke="${c}" stroke-width="1.2"/><rect x="21" y="13" width="8" height="10" fill="${r}"/><path d="M25 13C13 12 13 1 25 11C37 1 37 12 25 13" fill="none" stroke="${r}" stroke-width="3"/></g></svg>`;
+b.onclick=()=>open(b);box.append(b);});
+box.append(say);document.body.append(box);
+// 和圣诞树用同一套投影，让礼物固定在树脚，跟着旋转和缩放
+const gifts=[...box.querySelectorAll('button')];
+function place(){const w=innerWidth,h=innerHeight,m=w<800,v=galaxyView,aspect=w/h;
+const fit=Math.min(.47,aspect*(m?.78:.65)),scale=fit*v.zoom,boost=m?Math.min(1.55,.34/fit):1,a=v.yaw+(v.spin||0),t=v.pitch-.04;
+gifts.forEach((b,i)=>{const g=a+i*Math.PI*2/3,x=Math.sin(g)*.48,z=Math.cos(g)*.48,y=-1.36*Math.cos(t)+z*Math.sin(t);
+const sx=x*scale/aspect+(m?0:.28),sy=y*scale*boost+(m?.04:.06),size=Math.max(.6,Math.min(1.4,v.zoom))*(1+.3*z);
+b.style.transform=`translate(${(sx+1)/2*w}px,${(1-sy)/2*h}px) translate(-50%,-80%) scale(${size})`;b.style.zIndex=z>0?2:1;b.style.opacity=.85+.3*z;});}
+(function watch(){place();const hide=sceneMood>.15||document.body.classList.contains('ceremony-active')||!$('wish-panel').hidden;box.classList.toggle('hide',hide);if(hide&&say.textContent)close();requestAnimationFrame(watch);})();
 })();
 </script>
 </body></html>
