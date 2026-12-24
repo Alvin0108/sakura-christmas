@@ -354,4 +354,23 @@ b.style.transform=`translate(${(sx+1)/2*w}px,${(1-sy)/2*h}px) translate(-50%,-80
 (function watch(){place();const hide=sceneMood>.15||document.body.classList.contains('ceremony-active')||!$('wish-panel').hidden;box.classList.toggle('hide',hide);if(hide&&say.textContent)close();requestAnimationFrame(watch);})();
 })();
 </script>
+<script>
+// 八音盒《平安夜》（公版曲目，用 Web Audio 合成，无需音乐文件）
+(()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const btn=document.createElement('button');btn.id='music';btn.textContent='♪ 音乐 · 关';btn.setAttribute('aria-pressed','false');document.querySelector('.tools').prepend(btn);
+const F={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,R:0};
+const song=('G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,'+
+'A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,'+
+'D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1,G4 1,E4 1,G4 1.5,F4 .5,D4 1,C4 3,R 3').split(',').map(n=>n.split(' '));
+let ctx,out,timer,i=0,next=0,on=false,touched=false;
+function note(f,t){for(const [m,v] of [[2,.12],[4,.025]]){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*m;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(out);o.start(t);o.stop(t+1.9);}}
+function tick(){while(next<ctx.currentTime+.3){const [n,b]=song[i];if(F[n])note(F[n],next);next+=b*.62;i=(i+1)%song.length;}}
+function set(v){on=v;btn.textContent=v?'♪ 音乐 · 开':'♪ 音乐 · 关';btn.setAttribute('aria-pressed',String(v));clearInterval(timer);if(out){out.disconnect();out=null;}
+if(v){ctx=ctx||new AC();ctx.resume();out=ctx.createGain();out.connect(ctx.destination);i=0;next=ctx.currentTime+.1;tick();timer=setInterval(tick,100);}}
+btn.onclick=()=>{touched=true;set(!on);};
+document.addEventListener('click',e=>{if(!touched&&!btn.contains(e.target)){touched=true;set(true);}},true);
+document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume();});
+})();
+</script>
 </body></html>
