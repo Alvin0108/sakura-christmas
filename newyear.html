@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -30,105 +30,44 @@ button{font:inherit;font-size:14px;color:#fff;background:none;border:1px solid #
 button:hover{background:#ffffff18}
 #launch{background:#ffe6b5;border-color:#ffe6b5;color:#241638;font-weight:600;flex-basis:100%;max-width:220px}
 @media(prefers-reduced-motion:reduce){.slot span{transition:none}}
+.sheep{position:fixed;right:12px;bottom:12px;z-index:10;width:90px;height:90px;touch-action:none;cursor:grab;border:0;padding:0;background:none;filter:drop-shadow(0 8px 16px #050617aa);cursor:pointer}.sheep svg{width:100%;height:100%}.sheep-note{position:absolute;right:75%;bottom:80%;width:max-content;max-width:160px;border-radius:13px;padding:8px 11px;background:#fff3d9;color:#4b3158;font-size:11px;line-height:1.5;white-space:normal;box-shadow:0 8px 24px #05061766}.sheep-note:empty{display:none}@media(max-width:700px){.sheep{width:80px;height:80px;right:8px;bottom:8px}.sheep-note{right:60%;bottom:95%;max-width:120px;font-size:10px}}
+.zodiac{display:flex;align-items:center;justify-content:center;gap:18px;min-height:68px;margin:0 auto;color:#ffe6b5}.zodiac span{display:inline-block}.zodiac #zodiac-old,.zodiac #zodiac-new{font-size:39px;filter:drop-shadow(0 5px 12px #0008)}.zodiac .zodiac-arrow{opacity:.6;font-size:17px}.zodiac #zodiac-new{opacity:.35}.zodiac.handoff #zodiac-old{animation:zodiac-exit 1.8s ease-in both}.zodiac.handoff #zodiac-new{opacity:1;animation:zodiac-enter 1.8s ease-out both}@keyframes zodiac-exit{to{transform:translateX(-70px) scale(.7);opacity:.2}}@keyframes zodiac-enter{from{transform:translateX(70px) scale(.7);opacity:.25}to{transform:none;opacity:1}}.zodiac[data-next="鼠"].handoff #zodiac-new{animation:mouse-in 1.8s ease-out both}@keyframes mouse-in{0%{transform:translate(90px,18px) scale(.5);opacity:0}55%{transform:translate(25px,18px) scale(.8);opacity:1}75%{transform:translate(18px,9px) scale(.8)}100%{transform:none}}.zodiac[data-next="牛"].handoff #zodiac-new{animation:ox-in 1.8s linear both}@keyframes ox-in{from{transform:translateX(95px);opacity:0}to{transform:none;opacity:1}}.zodiac[data-next="虎"].handoff #zodiac-new{animation:tiger-in 1.8s cubic-bezier(.1,.8,.2,1) both}@keyframes tiger-in{0%{transform:translate(110px,18px) scale(.65);opacity:0}60%{transform:translate(-12px,-12px) scale(1.18);opacity:1}100%{transform:none}}.zodiac[data-next="兔"].handoff #zodiac-new{animation:rabbit-in 1.8s ease-out both}@keyframes rabbit-in{0%{transform:translate(95px,20px);opacity:0}30%{transform:translate(60px,-18px)}50%{transform:translate(42px,0)}75%{transform:translate(18px,-20px);opacity:1}100%{transform:none}}.zodiac[data-next="龙"].handoff #zodiac-new{animation:dragon-in 1.8s ease-in-out both}@keyframes dragon-in{0%{transform:translate(95px,55px) rotate(90deg) scale(.5);opacity:0}55%{transform:translate(20px,-25px) rotate(-20deg) scale(1.2);opacity:1}100%{transform:none}}.zodiac[data-next="蛇"].handoff #zodiac-new{animation:snake-in 1.8s ease-in-out both}@keyframes snake-in{0%{transform:translate(90px,10px) rotate(20deg);opacity:0}35%{transform:translate(55px,-10px) rotate(-12deg)}70%{transform:translate(22px,9px) rotate(9deg);opacity:1}100%{transform:none}}.zodiac[data-next="马"].handoff #zodiac-new{animation:horse-in 1.8s ease-out both}@keyframes horse-in{0%{transform:translate(120px,10px) scale(.7);opacity:0}35%{transform:translate(65px,-10px) rotate(-8deg);opacity:1}70%{transform:translate(20px,5px) rotate(5deg)}100%{transform:none}}.zodiac[data-next="羊"].handoff #zodiac-new{animation:sheep-in 1.8s ease-out both}@keyframes sheep-in{0%{transform:translate(75px,35px) scale(.7);opacity:0}50%{transform:translate(30px,-25px) scale(1.08);opacity:1}75%{transform:translate(15px,-4px)}100%{transform:none}}.zodiac[data-next="猴"].handoff #zodiac-new{animation:monkey-in 1.8s ease-in-out both}@keyframes monkey-in{0%{transform:translate(70px,-65px) rotate(30deg);opacity:0}55%{transform:translate(24px,18px) rotate(-18deg);opacity:1}100%{transform:none}}.zodiac[data-next="鸡"].handoff #zodiac-new{animation:rooster-in 1.8s ease-out both}@keyframes rooster-in{0%{transform:translate(80px,30px) rotate(25deg);opacity:0}40%{transform:translate(45px,-12px) rotate(-12deg);opacity:1}70%{transform:translate(20px,5px) rotate(7deg)}100%{transform:none}}.zodiac[data-next="狗"].handoff #zodiac-new{animation:dog-in 1.8s ease-out both}@keyframes dog-in{0%{transform:translate(90px,20px);opacity:0}45%{transform:translate(40px,-8px);opacity:1}65%{transform:translate(25px,8px)}82%{transform:translate(10px,-5px)}100%{transform:none}}.zodiac[data-next="猪"].handoff #zodiac-new{animation:pig-in 1.8s ease-out both}@keyframes pig-in{0%{transform:translate(85px,20px) rotate(35deg);opacity:0}70%{transform:translate(15px,0) rotate(-12deg);opacity:1}100%{transform:none}}@media(max-width:700px){.zodiac{min-height:54px;gap:12px}.zodiac #zodiac-old,.zodiac #zodiac-new{font-size:31px}}@media(prefers-reduced-motion:reduce){.zodiac.handoff #zodiac-old,.zodiac.handoff #zodiac-new{animation:none}}
+.zodiac #zodiac-old,.zodiac #zodiac-new{width:64px;height:64px;display:grid;place-items:center;font-size:39px}.zodiac svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 12px #f6b6d555)}.zodiac #zodiac-old svg{opacity:.82}.zodiac #zodiac-new svg{filter:drop-shadow(0 4px 15px #ffe3a888)}@media(max-width:700px){.zodiac #zodiac-old,.zodiac #zodiac-new{width:50px;height:50px}.zodiac svg{width:50px;height:50px}}
+.zodiac #zodiac-old,.zodiac #zodiac-new{position:relative;width:72px;height:72px;display:grid;place-items:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:43px;line-height:1;filter:none}.zodiac svg{width:100%;height:100%;filter:drop-shadow(0 5px 12px #ffe8c477)}.zodiac #zodiac-old{opacity:.85}.zodiac #zodiac-new{opacity:.45}.zodiac.handoff #zodiac-new{opacity:1}@media(max-width:700px){.zodiac #zodiac-old,.zodiac #zodiac-new{width:58px;height:58px;font-size:35px}}
+.zodiac-browser{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px auto 12px;color:#fbe4bc;font-size:12px}.zodiac-browser button{min-width:32px;padding:5px 9px;border-radius:12px;font-size:17px;line-height:1}.zodiac-browser #zodiac-reset{font-size:11px;padding:7px 10px}.zodiac-browser #zodiac-label{min-width:112px}@media(max-width:700px){.zodiac-browser{margin:0 auto 5px;gap:5px;font-size:11px}}
+.open-zodiac{display:block;margin:4px auto 12px;padding:7px 13px;font-size:12px;border-color:#ffe6b577;color:#ffe6b5}.zodiac-dialog{width:min(650px,92vw);max-height:85vh;max-height:85svh;overflow:auto;border:1px solid #ffe6b566;border-radius:20px;padding:22px;background:#181a3a;color:#fff;box-shadow:0 25px 90px #000a}.zodiac-dialog::backdrop{background:#050716bb;backdrop-filter:blur(6px)}.zodiac-dialog header{position:static;display:flex;justify-content:space-between;align-items:center;padding:0 0 15px}.zodiac-dialog h2{margin:0;font-size:20px;font-weight:500}.zodiac-dialog .close{padding:4px 10px;font-size:22px}.zodiac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.zodiac-grid button{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:14px;padding:12px 4px;background:#ffffff0b;font-size:13px}.zodiac-grid button:hover,.zodiac-grid button:focus-visible{background:#ffe6b527}.zodiac-grid svg{width:58px;height:58px}.zodiac-dialog p{font-size:12px;color:#c9c2df;line-height:1.6;margin:15px 0 0}@media(max-width:600px){.zodiac-grid{grid-template-columns:repeat(3,1fr)}.zodiac-dialog{padding:15px}.zodiac-grid svg{width:48px;height:48px}}
+.zodiac{position:relative;isolation:isolate}.zodiac::before{content:"";position:absolute;width:190px;height:90px;border-radius:50%;background:radial-gradient(ellipse,#f6c78d55,transparent 70%);filter:blur(8px);opacity:0;transform:scale(.4);pointer-events:none}.zodiac.handoff::before{animation:zodiac-glow 1.8s ease-out both}@keyframes zodiac-glow{25%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}.zodiac.handoff .zodiac-arrow{animation:arrow-flash 1.8s ease-out both}@keyframes arrow-flash{35%{transform:scale(1.8) rotate(90deg);color:#fff4c9;text-shadow:0 0 18px #ffe49f}100%{transform:scale(1) rotate(180deg)}}.zodiac.handoff #zodiac-old{animation:old-drift 1.8s ease-in both}.zodiac[data-next="羊"].handoff #zodiac-old{animation:horse-away 1.8s ease-in both}@keyframes old-drift{0%{opacity:1}50%{transform:translate(-20px,-9px) scale(.9);opacity:.8}100%{transform:translate(-85px,8px) scale(.55);opacity:0}}@keyframes horse-away{0%{transform:none;opacity:1}28%{transform:translate(-15px,-9px) rotate(-6deg)}52%{transform:translate(-34px,5px) rotate(5deg);opacity:.8}100%{transform:translate(-105px,-15px) rotate(-9deg) scale(.5);opacity:0}}.zodiac[data-next="龙"].handoff #zodiac-old,.zodiac[data-next="蛇"].handoff #zodiac-old{animation:old-spiral 1.8s ease-in both}@keyframes old-spiral{to{transform:translate(-70px,-35px) rotate(-90deg) scale(.4);opacity:0}}.zodiac[data-next="兔"].handoff #zodiac-old,.zodiac[data-next="猴"].handoff #zodiac-old{animation:old-hop 1.8s ease-in both}@keyframes old-hop{45%{transform:translate(-25px,-22px)}to{transform:translate(-80px,15px) scale(.5);opacity:0}}.zodiac[data-next="猪"].handoff #zodiac-old,.zodiac[data-next="牛"].handoff #zodiac-old{animation:old-roll 1.8s ease-in both}@keyframes old-roll{to{transform:translate(-80px,5px) rotate(-35deg) scale(.55);opacity:0}}@media(prefers-reduced-motion:reduce){.zodiac.handoff::before,.zodiac.handoff .zodiac-arrow,.zodiac.handoff #zodiac-old{animation:none}}
+.sheep.dizzy:after{content:"✦ ✧ ✦";position:absolute;left:50%;top:-25px;transform:translateX(-50%);font-size:17px;color:#ffe6a6;white-space:nowrap;animation:dizzy-stars .5s linear infinite alternate}@keyframes dizzy-stars{to{transform:translateX(-50%) rotate(25deg);opacity:.5}}@media(prefers-reduced-motion:reduce){.sheep.dizzy:after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="city" aria-hidden="true"></canvas>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="moon" aria-hidden="true"></div>
+<button class="sheep" id="sheep" type="button" aria-label="点击小羊收新年祝福"><span class="sheep-note" id="sheep-note" role="status"></span><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="59" cy="75" rx="43" ry="32" fill="#fff8ed"/><circle cx="27" cy="57" r="16" fill="#fff8ed"/><circle cx="44" cy="46" r="18" fill="#fff8ed"/><circle cx="64" cy="43" r="19" fill="#fff8ed"/><circle cx="82" cy="52" r="17" fill="#fff8ed"/><ellipse cx="60" cy="72" rx="26" ry="24" fill="#e8c5ae"/><ellipse cx="35" cy="71" rx="9" ry="15" fill="#e8c5ae"/><ellipse cx="85" cy="71" rx="9" ry="15" fill="#e8c5ae"/><circle cx="51" cy="70" r="2.6" fill="#392c41"/><circle cx="69" cy="70" r="2.6" fill="#392c41"/><path d="M55 81q5 5 10 0" fill="none" stroke="#8c6370" stroke-width="2" stroke-linecap="round"/><rect x="33" y="95" width="11" height="19" rx="5" fill="#e8c5ae"/><rect x="76" y="95" width="11" height="19" rx="5" fill="#e8c5ae"/></svg></button>
 <header><span>✦ 跨年夜</span><a href="index.html?christmas">返回圣诞星河 ↗</a></header>
 <main>
   <div class="year" id="year" role="img"></div>
-  <h1 id="heading"></h1>
+  <div class="zodiac" id="zodiac" aria-label="生肖交接"><span id="zodiac-old"></span><span class="zodiac-arrow">✦</span><span id="zodiac-new"></span></div><button id="open-zodiac" class="open-zodiac" type="button">查看十二生肖图鉴 ↗</button><h1 id="heading"></h1>
   <div class="count" id="count" role="timer">
     <div><strong id="d">00</strong><span>天</span></div>
     <div><strong id="h">00</strong><span>时</span></div>
     <div><strong id="m">00</strong><span>分</span></div>
     <div><strong id="s">00</strong><span>秒</span></div>
   </div>
-  <p class="wish" id="wishText" role="status">想做的事，明年接着做。</p>
+  <p class="wish" id="wishText" role="status">要好好吃饭。</p>
   <div class="actions">
-    <button id="launch">放烟花</button>
+    <button id="launch">放烟花</button><button id="music" type="button" aria-pressed="false">♫ 背景音乐 · 关</button>
     <button id="roll">提前看看零点</button>
     <button id="wish">抽一句新年祝福</button>
   </div>
   <p class="hint">点一点夜空，也能点亮一朵烟花</p>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const sky=$('sky'),ctx=sky.getContext('2d'),city=$('city'),cc=city.getContext('2d');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stars=Array.from({length:90},()=>[Math.random(),Math.random()*.75,Math.random()*1.2+.3,Math.random()*6]);
-let parts=[],next=0;
-
-function fit(c,x){const r=Math.min(devicePixelRatio||1,2);c.width=c.clientWidth*r;c.height=c.clientHeight*r;x.setTransform(r,0,0,r,0,0)}
-function resize(){
-  fit(sky,ctx);fit(city,cc);
-  const W=city.clientWidth,H=city.clientHeight;
-  for(let x=0;x<W;){
-    const w=30+Math.random()*40,h=H*(.35+Math.random()*.6);
-    cc.fillStyle='#090c20';cc.fillRect(x,H-h,w,h);
-    cc.fillStyle='#ffdc8c99';
-    for(let y=H-h+8;y<H-6;y+=12)for(let i=x+7;i<x+w-7;i+=10)if(Math.random()<.22)cc.fillRect(i,y,3,4);
-    x+=w+2;
-  }
-}
-addEventListener('resize',resize);resize();
-
-function burst(x,y){
-  const hue=Math.random()*360;
-  for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*35,hue})}
-}
-function show(n){for(let i=0;i<n;i++)burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.35))}
-function draw(t){
-  if(!calm&&!document.hidden&&t>next){show(1);next=t+1500+Math.random()*1500}
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  ctx.fillStyle='#fff';
-  for(const [x,y,r,p] of stars){ctx.globalAlpha=calm?.5:.4+.3*Math.sin(t/900+p);ctx.fillRect(x*innerWidth,y*innerHeight,r,r)}
-  parts=parts.filter(p=>p.life-->0);
-  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;ctx.globalAlpha=Math.min(1,p.life/30);ctx.fillStyle=`hsl(${p.hue} 100% 74%)`;ctx.fillRect(p.x,p.y,2.5,2.5)}
-  ctx.globalAlpha=1;requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-
-let shown='',previewing=false;
-function setYear(year){
-  const to=String(year),box=$('year');
-  if(to===shown)return;
-  const from=shown||to;shown=to;box.setAttribute('aria-label',to);box.textContent='';
-  [...to].forEach((n,i)=>{
-    const slot=document.createElement('div');slot.className='slot';
-    const a=document.createElement('span');a.textContent=from[i];slot.append(a);box.append(slot);
-    if(from[i]===n)return;
-    const b=document.createElement('span');b.textContent=n;b.style.transform='translateY(100%)';
-    slot.append(b);slot.classList.add('moving');void b.offsetWidth;
-    a.style.transform='translateY(-100%)';b.style.transform='none';
-    setTimeout(()=>{a.remove();slot.classList.remove('moving')},1700);
-  });
-}
-function tick(){
-  if(previewing)return;
-  const now=new Date(),y=now.getFullYear(),newDay=now.getMonth()===0&&now.getDate()===1;
-  if(shown&&shown!==String(y))show(8);
-  setYear(y);
-  $('heading').textContent=newDay?'新年快乐！':`距离 ${y+1} 年还有`;
-  $('count').style.display=newDay?'none':'flex';
-  const s=Math.max(0,Math.ceil((new Date(y+1,0,1)-now)/1000));
-  [['d',s/86400],['h',s/3600%24],['m',s/60%60],['s',s%60]].forEach(([id,v])=>$(id).textContent=String(Math.floor(v)).padStart(2,'0'));
-}
-tick();setInterval(tick,250);
-
-$('launch').onclick=()=>show(5);
-$('roll').onclick=()=>{
-  if(previewing)return;previewing=true;
-  setYear(new Date().getFullYear()+1);
-  $('heading').textContent='新年快乐！';$('count').style.display='none';show(8);
-  setTimeout(()=>{shown='';previewing=false;tick()},4000);
-};
-const wishes=['愿你勇敢奔向想去的地方。','愿你和喜欢的人，拥有更多好天气。','愿平凡的日子里，藏着小小惊喜。','愿你被爱，也有力气好好爱自己。','愿你的心愿，慢慢成真。'];
-let w=0;
-$('wish').onclick=()=>{$('wishText').textContent=wishes[w++%wishes.length];show(2)};
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))burst(e.clientX,e.clientY)});
-</script>
+</main><dialog id="zodiac-dialog" class="zodiac-dialog" aria-labelledby="zodiac-title"><header><h2 id="zodiac-title">十二生肖图鉴</h2><button class="close" id="close-zodiac" type="button" aria-label="关闭图鉴">×</button></header><div class="zodiac-grid" id="zodiac-grid"></div><p>点击生肖可在页面上预览；图鉴按十二生肖顺序排列。</p></dialog>
+<script src="js/newyear.js"></script>
+<script src="js/music.js"></script>
+<script src="js/pet.js"></script>
+<script src="js/zodiac.js"></script>
+<script src="js/gallery.js"></script>
 </body>
 </html>
+
